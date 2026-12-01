@@ -31,7 +31,7 @@
 <ul class="menu version-menu" data-options="disableHover: true; clickOpen: true; closeOnClickInside: false;">
 <li class="is-dropdown-submenu-parent">
 <a href="#">
-4.0.0-pre.261.d5bbb6c7
+4.0.0-pre.270.5ab5c529
 </a>
 <ul class="menu">
 </ul>
@@ -101,7 +101,7 @@ C16.952,7,17,6.553,17,6c0-0.553-0.048-1-0.6-1H3.6C3.048,5,3,5.447,3,6C3,6.553,3.
 <ul class="menu version-menu" data-options="disableHover: true; clickOpen: true; closeOnClickInside: false;">
 <li class="is-dropdown-submenu-parent">
 <a href="#">
-4.0.0-pre.261.d5bbb6c7
+4.0.0-pre.270.5ab5c529
 </a>
 <ul class="menu">
 </ul>
@@ -171,10 +171,10 @@ C16.952,7,17,6.553,17,6c0-0.553-0.048-1-0.6-1H3.6C3.048,5,3,5.447,3,6C3,6.553,3.
 <h3>Solution</h3>
 <p>Switch from using a tuple in your default projection to using an HList.</p>
 <p>First, add the HList imports:</p>
-<pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/slick/slick/tree/main/doc/code/Cookbook.scala#L10-L11" target="_blank" title="Go to snippet source">source</a><code class="language-scala">import slick.collection.heterogeneous._
+<pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/slick/slick/tree/main/doc/code/Cookbook.scala#L19-L20" target="_blank" title="Go to snippet source">source</a><code class="language-scala">import slick.collection.heterogeneous._
 // import slick.collection.heterogeneous.syntax._</code></pre>
 <p>Your case class and table definition are as unchanged, but your default projection ( the <code>*</code> method) changes:</p>
-<pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/slick/slick/tree/main/doc/code/Cookbook.scala#L15-L23" target="_blank" title="Go to snippet source">source</a><code class="language-scala">case class Row(id: Int, name: String /* ... as many as you like */)
+<pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/slick/slick/tree/main/doc/code/Cookbook.scala#L24-L32" target="_blank" title="Go to snippet source">source</a><code class="language-scala">case class Row(id: Int, name: String /* ... as many as you like */)
 
 class MyTable(tag: Tag) extends Table[Row](tag, &quot;ROW&quot;) {
   def id   = column[Int](&quot;ID&quot;, O.PrimaryKey)
@@ -189,7 +189,7 @@ class MyTable(tag: Tag) extends Table[Row](tag, &quot;ROW&quot;) {
 <p>To identify this type of regression, we&rsquo;d like to track the number of query compilations. We might then expose this count as an application metric and setup an alert which triggers when an abnormally high number of query compilations occur.</p>
 <h3>Solution</h3>
 <p>To track the number of query compilations, we can override the <code>computeQueryCompiler</code> method in our profile. The new <code>QueryCompiler</code> will have an additional phase, which simply increments a counter.</p>
-<pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/slick/slick/tree/main/doc/code/Cookbook.scala#L30-L56" target="_blank" title="Go to snippet source">source</a><code class="language-scala">import slick.jdbc.JdbcProfile
+<pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/slick/slick/tree/main/doc/code/Cookbook.scala#L86-L112" target="_blank" title="Go to snippet source">source</a><code class="language-scala">import slick.jdbc.JdbcProfile
 import slick.compiler._
 import java.util.concurrent.atomic.AtomicLong
 
@@ -223,7 +223,7 @@ trait MyProfile extends JdbcProfile {
 <p>Slick provides a phantom <code>Effect</code> type parameter in each <code>DBIOAction</code>, but it&rsquo;s not immediately obvious how to use at runtime. For example, we cannot pattern-match on the <code>Effect</code> type parameter, as this parameter is erased at runtime due to type erasure. </p>
 <h3>Solution</h3>
 <p>This solution shows one way that we can introspect the <code>Effect</code> type in order to determine whether the <code>DBIOAction</code> should go to the primary or the secondary. We define a type class called <code>EffectInfo.ReadOnly</code>, which has a single member <code>isReadOnly: Boolean</code>. We provide instances of the type class for the various subtypes of <code>Effect</code>, such that <code>isReadOnly</code> is true only for <code>Effect</code> types <code>Read</code> and <code>Read with Transactional</code>. For any other subtypes, <code>isReadOnly</code> is false. We implement a <code>run</code> method which takes a <code>DBIOAction</code> and an implicit instance of the <code>EffectInfo.ReadOnly</code> type class for the <code>DBIOAction</code>&rsquo;s <code>Effect</code> type. We summon the type class instance and check the <code>isReadOnly</code> member to determine whether the given <code>DBIOAction</code> should go to the primary or to the secondary.</p>
-<pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/slick/slick/tree/main/doc/code/Cookbook.scala#L64-L128" target="_blank" title="Go to snippet source">source</a><code class="language-scala">import slick.dbio._
+<pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/slick/slick/tree/main/doc/code/Cookbook.scala#L140-L204" target="_blank" title="Go to snippet source">source</a><code class="language-scala">import slick.dbio._
 
 object EffectInfo {
 
@@ -375,7 +375,7 @@ The source code for this page can be found <a href="https://github.com/slick/sli
 <script type="text/javascript" src="lib/prettify/prettify.js"></script>
 <script type="text/javascript" src="lib/prettify/lang-scala.js"></script>
 <script type="text/javascript">jQuery(function(){window.prettyPrint && prettyPrint()});</script>
-<script type="text/javascript">jQuery(function(jq){initOldVersionWarnings(jq, '4.0.0-pre.261.d5bbb6c7', '')});</script>
+<script type="text/javascript">jQuery(function(jq){initOldVersionWarnings(jq, '4.0.0-pre.270.5ab5c529', '')});</script>
 
 
 </html>

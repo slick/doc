@@ -31,7 +31,7 @@
 <ul class="menu version-menu" data-options="disableHover: true; clickOpen: true; closeOnClickInside: false;">
 <li class="is-dropdown-submenu-parent">
 <a href="#">
-4.0.0-pre.261.d5bbb6c7
+4.0.0-pre.270.5ab5c529
 </a>
 <ul class="menu">
 </ul>
@@ -101,7 +101,7 @@ C16.952,7,17,6.553,17,6c0-0.553-0.048-1-0.6-1H3.6C3.048,5,3,5.447,3,6C3,6.553,3.
 <ul class="menu version-menu" data-options="disableHover: true; clickOpen: true; closeOnClickInside: false;">
 <li class="is-dropdown-submenu-parent">
 <a href="#">
-4.0.0-pre.261.d5bbb6c7
+4.0.0-pre.270.5ab5c529
 </a>
 <ul class="menu">
 </ul>
@@ -228,7 +228,7 @@ val bytesStream: fs2.Stream[IO, Array[Byte]] =
 <p><code>DBIOAction</code>s describe sequences of individual actions to execute in strictly sequential order on one database session (at least conceptually), therefore the most commonly used combinators deal with sequencing. Since a <code>DBIOAction</code> eventually results in a <code>Success</code> or <code>Failure</code>, its combinators have to distinguish between successful and failed executions. Unless specifically noted, all combinators only apply to successful actions. Any failure aborts the sequence of execution.</p>
 <h3><a href="#sequential-execution" name="sequential-execution" class="anchor"><span class="anchor-link"></span></a>Sequential Execution</h3>
 <p>The simplest combinator is <a href="https://scala-slick.org/doc/4.0.0-SNAPSHOT/api/slick/dbio/DBIOAction$.html#seq[E%3C:Effect](DBIOAction[_,NoStream,E]*):DBIOAction[Unit,NoStream,E]" title="slick.dbio.DBIOAction"><code>DBIO.seq</code></a> which takes a varargs list of actions to run in sequence, discarding their return value. If you need the return value, you can use <a href="https://scala-slick.org/doc/4.0.0-SNAPSHOT/api/slick/dbio/DBIOAction.html#andThen[R2,S2%3C:NoStream,E2%3C:Effect](DBIOAction[R2,S2,E2]):DBIOAction[R2,S2,EwithE2]" title="slick.dbio.DBIOAction"><code>andThen</code></a> to combine two actions and keep the result of the second one. If you need both return values of two actions, there is the <a href="https://scala-slick.org/doc/4.0.0-SNAPSHOT/api/slick/dbio/DBIOAction.html#zip[R2,E2%3C:Effect](DBIOAction[R2,NoStream,E2]):DBIOAction[(R,R2),NoStream,EwithE2]" title="slick.dbio.DBIOAction"><code>zip</code></a> combinator. For getting all result values from a sequence of actions (of compatible types), use <a href="https://scala-slick.org/doc/4.0.0-SNAPSHOT/api/slick/dbio/DBIOAction$.html#sequence[R,M[+_]%3C:TraversableOnce[_],E%3C:Effect](M[DBIOAction[R,NoStream,E]])(CanBuildFrom[M[DBIOAction[R,NoStream,E]],R,M[R]]):DBIOAction[M[R],NoStream,E]" title="slick.dbio.DBIOAction"><code>DBIO.sequence</code></a>. All these combinators work with pre-existing <code>DBIOAction</code>s which are composed eagerly:</p>
-<pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/slick/slick/tree/main/doc/code/DBIOCombinators.scala#L17-L26" target="_blank" title="Go to snippet source">source</a><code class="language-scala">val ins1: DBIO[Int] = coffees += (&quot;Colombian&quot;, 7.99)
+<pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/slick/slick/tree/main/doc/code/DBIOCombinators.scala#L36-L45" target="_blank" title="Go to snippet source">source</a><code class="language-scala">val ins1: DBIO[Int] = coffees += (&quot;Colombian&quot;, 7.99)
 val ins2: DBIO[Int] = coffees += (&quot;French_Roast&quot;, 8.99)
 
 val a1: DBIO[Unit] = DBIO.seq(ins1, ins2)
@@ -240,7 +240,7 @@ val a3: DBIO[(Int, Int)] = ins1.zip(ins2)
 val a4: DBIO[Vector[Int]] = DBIO.sequence(Vector(ins1, ins2))</code></pre>
 <p>If an action depends on a previous action in the sequence, you have to compute it on the fly with <a href="https://scala-slick.org/doc/4.0.0-SNAPSHOT/api/slick/dbio/DBIOAction.html#flatMap[R2,S2%3C:NoStream,E2%3C:Effect]((R)=%3EDBIOAction[R2,S2,E2]):DBIOAction[R2,S2,EwithE2]" title="slick.dbio.DBIOAction"><code>flatMap</code></a> or <a href="https://scala-slick.org/doc/4.0.0-SNAPSHOT/api/slick/dbio/DBIOAction.html#map[R2]((R)=%3ER2):DBIOAction[R2,NoStream,E]" title="slick.dbio.DBIOAction"><code>map</code></a>. These two methods plus <a href="https://scala-slick.org/doc/4.0.0-SNAPSHOT/api/slick/dbio/DBIOAction.html#filter((R)=%3EBoolean):DBIOAction[R,NoStream,E]" title="slick.dbio.DBIOAction"><code>filter</code></a> enable the use of <em>for comprehensions</em> for action sequencing.</p>
 <p>For example, to run an action only if a previous one returned a certain result, use <code>flatMap</code> and return <code>DBIO.successful</code> (an action that does nothing but return the given value) in the other case:</p>
-<pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/slick/slick/tree/main/doc/code/DBIOCombinators.scala#L30-L34" target="_blank" title="Go to snippet source">source</a><code class="language-scala">val insertIfMissing: DBIO[Boolean] =
+<pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/slick/slick/tree/main/doc/code/DBIOCombinators.scala#L49-L53" target="_blank" title="Go to snippet source">source</a><code class="language-scala">val insertIfMissing: DBIO[Boolean] =
   coffees.filter(_.name === &quot;Colombian&quot;).exists.result.flatMap {
     case true  =&gt; DBIO.successful(false) // nothing to do
     case false =&gt; (coffees += (&quot;Colombian&quot;, 7.99)).map(_ =&gt; true)
@@ -260,7 +260,7 @@ val a4: DBIO[Vector[Int]] = DBIO.sequence(Vector(ins1, ins2))</code></pre>
 </code></pre>
 <p>A pre-existing value or failure can be converted with <a href="https://scala-slick.org/doc/4.0.0-SNAPSHOT/api/slick/dbio/DBIOAction$.html#successful[R](R):DBIOAction[R,NoStream,Effect]" title="slick.dbio.DBIOAction"><code>DBIO.successful</code></a> and <a href="https://scala-slick.org/doc/4.0.0-SNAPSHOT/api/slick/dbio/DBIOAction$.html#failed(Throwable):DBIOAction[Nothing,NoStream,Effect]" title="slick.dbio.DBIOAction"><code>DBIO.failed</code></a>, respectively.</p>
 <p>To suspend the construction of an action until it is run, use <a href="https://scala-slick.org/doc/4.0.0-SNAPSHOT/api/slick/dbio/DBIOAction$.html#defer[R,S%3C:NoStream,E%3C:Effect](=%3EDBIOAction[R,S,E]):DBIOAction[R,S,E]" title="slick.dbio.DBIOAction"><code>DBIO.defer</code></a>. Its by-name argument is evaluated each time the resulting action is run rather than once when it is built, and an exception thrown while evaluating it fails the action instead of the caller:</p>
-<pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/slick/slick/tree/main/doc/code/DBIOCombinators.scala#L41-L46" target="_blank" title="Go to snippet source">source</a><code class="language-scala">var attempts = 0
+<pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/slick/slick/tree/main/doc/code/DBIOCombinators.scala#L76-L81" target="_blank" title="Go to snippet source">source</a><code class="language-scala">var attempts = 0
 // The block is evaluated each time the action is run, not when it is built
 val countedInsert: DBIO[Int] = DBIO.defer {
   attempts += 1
@@ -274,7 +274,7 @@ val countedInsert: DBIO[Int] = DBIO.defer {
   <li><a href="https://scala-slick.org/doc/4.0.0-SNAPSHOT/api/slick/dbio/DBIOBase.html" title="slick.dbio.DBIOBase"><code>DBIOBase</code></a><code>[E, R]</code> is the supertype of every <code>DBIOAction[R, S, E]</code> with the  effect and result type in that order and no streaming type. On Scala 3 a <code>DBIOAction</code> unifies with an <code>F[_]</code>  as <code>DBIOBase[E, *]</code>, so any action, including streaming and profile-specific ones, works with cats syntax as  it is and keeps its effect: <code>List(1, 2).traverse(i =&gt; coffees += (s&quot;Coffee $i&quot;, 1.0))</code> is a  <code>DBIOBase[Effect.Write, List[Int]]</code>. Scala 2 does not unify a <code>DBIOAction</code> type with <code>DBIOBase</code> on its own;  there <code>DBIOBase</code> is used when spelled out, and any value whose static type is a full <code>DBIOAction[R, S, E]</code>  goes through <code>toAction</code>: the profile-specific actions of the lifted API, and the results of the combinators  that keep the streaming type (<code>flatMap</code>, <code>andThen</code>, <code>&gt;&gt;</code>, for-comprehensions, <code>transactionally</code>,  <code>withPinnedSession</code>, <code>named</code>, <code>andFinally</code>, <code>cleanUp</code>).</li>
 </ul>
 <p>The following works on every Scala version:</p>
-<pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/slick/slick/tree/main/doc/code/DBIOCombinators.scala#L53-L70" target="_blank" title="Go to snippet source">source</a><code class="language-scala">// Values typed with DBIO or DBIOEffect, and the results of Slick&#39;s own combinators, have
+<pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/slick/slick/tree/main/doc/code/DBIOCombinators.scala#L101-L118" target="_blank" title="Go to snippet source">source</a><code class="language-scala">// Values typed with DBIO or DBIOEffect, and the results of Slick&#39;s own combinators, have
 // cats instances. toAction gives a profile action the DBIOEffect type with its effect.
 val inserts: DBIOEffect[Effect.Write, List[Int]] =
   List((&quot;Colombian&quot;, 7.99), (&quot;French_Roast&quot;, 8.99)).traverse(c =&gt; (coffees += c).toAction)
@@ -429,7 +429,7 @@ The source code for this page can be found <a href="https://github.com/slick/sli
 <script type="text/javascript" src="lib/prettify/prettify.js"></script>
 <script type="text/javascript" src="lib/prettify/lang-scala.js"></script>
 <script type="text/javascript">jQuery(function(){window.prettyPrint && prettyPrint()});</script>
-<script type="text/javascript">jQuery(function(jq){initOldVersionWarnings(jq, '4.0.0-pre.261.d5bbb6c7', '')});</script>
+<script type="text/javascript">jQuery(function(jq){initOldVersionWarnings(jq, '4.0.0-pre.270.5ab5c529', '')});</script>
 
 
 </html>
