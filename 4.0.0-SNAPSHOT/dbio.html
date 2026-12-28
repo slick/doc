@@ -31,7 +31,7 @@
 <ul class="menu version-menu" data-options="disableHover: true; clickOpen: true; closeOnClickInside: false;">
 <li class="is-dropdown-submenu-parent">
 <a href="#">
-4.0.0-pre.286.5d758eef
+4.0.0-pre.291.413a271a
 </a>
 <ul class="menu">
 </ul>
@@ -101,7 +101,7 @@ C16.952,7,17,6.553,17,6c0-0.553-0.048-1-0.6-1H3.6C3.048,5,3,5.447,3,6C3,6.553,3.
 <ul class="menu version-menu" data-options="disableHover: true; clickOpen: true; closeOnClickInside: false;">
 <li class="is-dropdown-submenu-parent">
 <a href="#">
-4.0.0-pre.286.5d758eef
+4.0.0-pre.291.413a271a
 </a>
 <ul class="menu">
 </ul>
@@ -196,7 +196,7 @@ import slick.ControlsConfig</code></pre>
 <h3><a href="#materialized" name="materialized" class="anchor"><span class="anchor-link"></span></a>Materialized</h3>
 <p>You can use <code>run</code> to execute a <code>DBIOAction</code> on a Database and produce a materialized result. This can be, for example, a scalar query result (<code>myTable.length.result</code>), a collection-valued query result (<code>myTable.to[Set].result</code>), or any other action. Every <code>DBIOAction</code> supports this mode of execution.</p>
 <p>Execution of the action starts in the background when <code>run</code> is called. The calling thread is not blocked. The materialized result is returned as an <code>F[R]</code> value (for example <code>IO[Seq[User]]</code>) that completes asynchronously and can be composed with the rest of your effect-based program:</p>
-<pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/slick/slick/tree/main/doc/code/Connection.scala#L90-L96" target="_blank" title="Go to snippet source">source</a><code class="language-scala">val q = for (c &lt;- coffees) yield c.name
+<pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/slick/slick/tree/main/doc/code/Connection.scala#L100-L106" target="_blank" title="Go to snippet source">source</a><code class="language-scala">val q = for (c &lt;- coffees) yield c.name
 val a: DBIO[Seq[String]] = q.result
 val f: IO[Seq[String]] = db.run(a)
 
@@ -208,7 +208,7 @@ f.map {
 <p>Execution of the <code>DBIOAction</code> does not start until the stream is consumed.</p>
 <p>Repeated-consumption semantics depend on the selected facade stream type. See the facade-specific Scaladoc for <code>slick.cats.Database</code> and <code>slick.zio.Database</code>.</p>
 <p>Stream elements are signaled as soon as they become available in the streaming part of the <code>DBIOAction</code>. The end of the stream is signaled only after the <em>entire action</em> has completed. For example, when streaming inside a transaction and all elements have been delivered successfully, the stream can still fail afterwards if the transaction cannot be committed.</p>
-<pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/slick/slick/tree/main/doc/code/Connection.scala#L101-L108" target="_blank" title="Go to snippet source">source</a><code class="language-scala">val q = for (c &lt;- coffees) yield c.name
+<pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/slick/slick/tree/main/doc/code/Connection.scala#L111-L118" target="_blank" title="Go to snippet source">source</a><code class="language-scala">val q = for (c &lt;- coffees) yield c.name
 val a: StreamingDBIO[Seq[String], String] = q.result
 val s: fs2.Stream[IO, String] = db.stream(a)
 
@@ -217,7 +217,7 @@ s.evalMap(name =&gt; IO(println(s&quot;Element: $name&quot;)))
   .compile
   .drain</code></pre>
 <p>When streaming a JDBC result set, each <code>iterator.next()</code> call is wrapped in <code>F.blocking</code>, so the OS thread is only occupied during the actual row fetch. LOB values (such as <code>Blob</code>) are safe to access synchronously on the element because the result set pointer is not advanced until the consumer requests the next element:</p>
-<pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/slick/slick/tree/main/doc/code/Connection.scala#L113-L117" target="_blank" title="Go to snippet source">source</a><code class="language-scala">val q = for (c &lt;- coffees) yield c.image
+<pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/slick/slick/tree/main/doc/code/Connection.scala#L123-L127" target="_blank" title="Go to snippet source">source</a><code class="language-scala">val q = for (c &lt;- coffees) yield c.image
 val a = q.result
 val s: fs2.Stream[IO, Blob] = db.stream(a)
 val bytesStream: fs2.Stream[IO, Array[Byte]] =
@@ -304,7 +304,7 @@ val program: DBIO[(Int, (Int, Int))] = for {
 <p>An overload <a href="https://scala-slick.org/doc/4.0.0-SNAPSHOT/api/slick/jdbc/JdbcActionComponent$JdbcActionExtensionMethods.html#transactionally(TransactionIsolation):DBIOAction[R,S,EwithTransactional]" title="slick.jdbc.JdbcActionComponent$JdbcActionExtensionMethods"><code>transactionally(ti)</code></a> accepts a <code>TransactionIsolation</code> level:</p>
 <pre class="prettyprint"><code class="language-scala">action.transactionally(TransactionIsolation.Serializable)
 </code></pre>
-<pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/slick/slick/tree/main/doc/code/Connection.scala#L123-L128" target="_blank" title="Go to snippet source">source</a><code class="language-scala">val a = (for {
+<pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/slick/slick/tree/main/doc/code/Connection.scala#L133-L138" target="_blank" title="Go to snippet source">source</a><code class="language-scala">val a = (for {
   ns &lt;- coffees.filter(_.name.startsWith(&quot;ESPRESSO&quot;)).map(_.name).result
   _ &lt;- DBIO.seq(ns.map(n =&gt; coffees.filter(_.name === n).delete)*)
 } yield ()).transactionally
@@ -314,7 +314,7 @@ val f: IO[Unit] = db.run(a)</code></pre><div class="callout warning "><div class
 <p><strong>Cancellation guarantee</strong>: in Slick 4 a transaction is rolled back not only on error but also on fiber cancellation. This guarantee was not possible with <code>Future</code>-based execution.</p></div>
 <h3><a href="#rollbacks" name="rollbacks" class="anchor"><span class="anchor-link"></span></a>Rollbacks</h3>
 <p>In case you want to force a rollback, you can return <code>DBIO.failed</code> within a <code>DBIOAction</code>.</p>
-<pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/slick/slick/tree/main/doc/code/Connection.scala#L134-L156" target="_blank" title="Go to snippet source">source</a><code class="language-scala">val countAction = coffees.length.result
+<pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/slick/slick/tree/main/doc/code/Connection.scala#L144-L166" target="_blank" title="Go to snippet source">source</a><code class="language-scala">val countAction = coffees.length.result
 
 val rollbackAction = (coffees ++= Seq(
   (&quot;Cold_Drip&quot;, new SerialBlob(Array[Byte](101))),
@@ -340,7 +340,7 @@ val f: IO[String] = db.run(countAction.zip(errorHandleAction).zip(countAction)).
 <h2><a href="#jdbc-interoperability" name="jdbc-interoperability" class="anchor"><span class="anchor-link"></span></a>JDBC Interoperability</h2>
 <p>Use this when you need JDBC functionality that is not directly modeled in Slick.</p>
 <p>In order to drop down to the JDBC level for functionality that is not available in Slick, you can use a <code>SimpleDBIO</code> action which is run on a database thread and gets access to the JDBC <code>Connection</code>:</p>
-<pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/slick/slick/tree/main/doc/code/Connection.scala#L171" target="_blank" title="Go to snippet source">source</a><code class="language-scala">val getAutoCommit = SimpleDBIO[Boolean](_.connection.getAutoCommit)</code></pre>
+<pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/slick/slick/tree/main/doc/code/Connection.scala#L181" target="_blank" title="Go to snippet source">source</a><code class="language-scala">val getAutoCommit = SimpleDBIO[Boolean](_.connection.getAutoCommit)</code></pre>
 <p>If you need to access state of the database session across multiple <code>SimpleDBIO</code> actions, make sure to use <code>withPinnedSession</code> or <code>transactionally</code> accordingly (see <a href="#transactions">above</a>).</p>
 <div class="source-github">
 The source code for this page can be found <a href="https://github.com/slick/slick/tree/main/doc/paradox/dbio.md">here</a>.
@@ -429,7 +429,7 @@ The source code for this page can be found <a href="https://github.com/slick/sli
 <script type="text/javascript" src="lib/prettify/prettify.js"></script>
 <script type="text/javascript" src="lib/prettify/lang-scala.js"></script>
 <script type="text/javascript">jQuery(function(){window.prettyPrint && prettyPrint()});</script>
-<script type="text/javascript">jQuery(function(jq){initOldVersionWarnings(jq, '4.0.0-pre.286.5d758eef', '')});</script>
+<script type="text/javascript">jQuery(function(jq){initOldVersionWarnings(jq, '4.0.0-pre.291.413a271a', '')});</script>
 
 
 </html>

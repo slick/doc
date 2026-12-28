@@ -31,7 +31,7 @@
 <ul class="menu version-menu" data-options="disableHover: true; clickOpen: true; closeOnClickInside: false;">
 <li class="is-dropdown-submenu-parent">
 <a href="#">
-4.0.0-pre.286.5d758eef
+4.0.0-pre.291.413a271a
 </a>
 <ul class="menu">
 </ul>
@@ -101,7 +101,7 @@ C16.952,7,17,6.553,17,6c0-0.553-0.048-1-0.6-1H3.6C3.048,5,3,5.447,3,6C3,6.553,3.
 <ul class="menu version-menu" data-options="disableHover: true; clickOpen: true; closeOnClickInside: false;">
 <li class="is-dropdown-submenu-parent">
 <a href="#">
-4.0.0-pre.286.5d758eef
+4.0.0-pre.291.413a271a
 </a>
 <ul class="menu">
 </ul>
@@ -176,7 +176,7 @@ C16.952,7,17,6.553,17,6c0-0.553-0.048-1-0.6-1H3.6C3.048,5,3,5.447,3,6C3,6.553,3.
 <h3><a href="#using-typesafe-config" name="using-typesafe-config" class="anchor"><span class="anchor-link"></span></a>Using Typesafe Config</h3>
 <p>The easiest way to configure database connections is through <a href="https://github.com/lightbend/config">Typesafe Config</a> in your <code>application.conf</code>, which is also used by <a href="https://www.playframework.com/">Play</a> and <a href="https://akka.io/">Akka</a> for their configuration.</p>
 <p>Such a configuration can be loaded with <code>DatabaseConfig.forProfileConfig</code> (see the <a href="https://scala-slick.org/doc/4.0.0-SNAPSHOT/api/slick/basic/DatabaseConfig$.html#forProfileConfig[P%3C:slick.basic.BasicProfile](profile:P,path:String,config:com.typesafe.config.Config,classLoader:ClassLoader):slick.basic.BasicDatabaseConfig[P]" title="slick.basic.DatabaseConfig"><code>API documentation</code></a> of this method for details on the configuration parameters). It returns a <code>DatabaseConfig</code> value that you can open with any of the three facades.</p>
-<pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/slick/slick/tree/main/doc/code/Connection.scala#L56-L57" target="_blank" title="Go to snippet source">source</a><code class="language-scala">val dc = DatabaseConfig.forProfileConfig(H2Profile, &quot;mydb&quot;)
+<pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/slick/slick/tree/main/doc/code/Connection.scala#L66-L67" target="_blank" title="Go to snippet source">source</a><code class="language-scala">val dc = DatabaseConfig.forProfileConfig(H2Profile, &quot;mydb&quot;)
 val db: Resource[IO, Database] = Database.resource(dc)</code></pre>
 <h4><a href="#postgresql" name="postgresql" class="anchor"><span class="anchor-link"></span></a>PostgreSQL</h4>
 <pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/slick/slick/tree/main/doc/code/application.conf#L11-L27" target="_blank" title="Go to snippet source">source</a><code class="language-conf">mydb = {
@@ -198,9 +198,9 @@ val db: Resource[IO, Database] = Database.resource(dc)</code></pre>
 }</code></pre>
 <p>The <code>dataSourceClass</code> is a <code>javax.sql.DataSource</code> class provided by the JDBC driver; a Slick profile is not a <code>DataSource</code>. When specifying a dataSourceClass you will need to bring in the sbt dependency for that class. The following is an example for the <code>org.postgresql.ds.PGSimpleDataSource</code> data source class:</p>
 <pre class="prettyprint"><code class="language-scala">libraryDependencies ++= Seq(
-  &quot;com.typesafe.slick&quot; %% &quot;slick&quot; % &quot;4.0.0-pre.286.5d758eef&quot;,
+  &quot;com.typesafe.slick&quot; %% &quot;slick&quot; % &quot;4.0.0-pre.291.413a271a&quot;,
   &quot;org.slf4j&quot; % &quot;slf4j-nop&quot; % &quot;2.0.20&quot;,
-  &quot;com.typesafe.slick&quot; %% &quot;slick-hikaricp&quot; % &quot;4.0.0-pre.286.5d758eef&quot;,
+  &quot;com.typesafe.slick&quot; %% &quot;slick-hikaricp&quot; % &quot;4.0.0-pre.291.413a271a&quot;,
   &quot;org.postgresql&quot; % &quot;postgresql&quot; % &quot;42.7.14&quot; //org.postgresql.ds.PGSimpleDataSource dependency
 )
 </code></pre>
@@ -257,7 +257,7 @@ object GenericJdbcProfile extends JdbcProfile with JdbcActionComponent.MultipleR
 <p>Connection parameters for database systems can differ significantly. Please refer to the respective documentation.</p>
 <h3><a href="#using-a-jdbc-url" name="using-a-jdbc-url" class="anchor"><span class="anchor-link"></span></a>Using a JDBC URL</h3>
 <p>You can pass a JDBC URL to <a href="https://scala-slick.org/doc/4.0.0-SNAPSHOT/api/slick/jdbc/DatabaseConfig$.html#forURL[P%3C:slick.jdbc.JdbcProfile](profile:P,url:String,user:String,password:String,prop:java.util.Properties,driver:String,keepAliveConnection:Boolean,classLoader:ClassLoader):slick.basic.BasicDatabaseConfig[profile.type]" title="slick.jdbc.DatabaseConfig"><code>forURL</code></a>. (see your database&rsquo;s JDBC driver&rsquo;s documentation for the correct URL syntax).</p>
-<pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/slick/slick/tree/main/doc/code/Connection.scala#L72-L73" target="_blank" title="Go to snippet source">source</a><code class="language-scala">val dc = DatabaseConfig.forURL(H2Profile, &quot;jdbc:h2:mem:test1;DB_CLOSE_DELAY=-1&quot;, driver=&quot;org.h2.Driver&quot;)
+<pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/slick/slick/tree/main/doc/code/Connection.scala#L82-L83" target="_blank" title="Go to snippet source">source</a><code class="language-scala">val dc = DatabaseConfig.forURL(H2Profile, &quot;jdbc:h2:mem:test1;DB_CLOSE_DELAY=-1&quot;, driver=&quot;org.h2.Driver&quot;)
 val db = Database.resource(dc)</code></pre>
 <p>Here we are connecting to a new, empty, in-memory H2 database called <code>test1</code> and keep it resident until the JVM ends (<code>DB_CLOSE_DELAY=-1</code>, which is H2 specific).</p><div class="callout note "><div class="callout-title">Scala 2.12: passing a profile instance</div>
 <p>When you pass a concrete profile object directly — the common case — everything works as expected on all Scala versions:</p>
@@ -292,23 +292,31 @@ val db: Resource[IO, Database] = Database.resource(dc)</code></pre>
 <pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/slick/slick/tree/main/doc/code/Connection.scala#L49-L51" target="_blank" title="Go to snippet source">source</a><code class="language-scala">val dc = DatabaseConfig.forName(H2Profile, jndiName: String)
   .withControls(ControlsConfig(maxConnections = size: Int))
 val db = Database.resource(dc)</code></pre>
+<h3><a href="#using-a-connection-someone-else-owns" name="using-a-connection-someone-else-owns" class="anchor"><span class="anchor-link"></span></a>Using a connection someone else owns</h3>
+<p>Some tools open a JDBC connection themselves and hand it to your code. For example, Flyway passes one to each Java-based migration. To run Slick actions on such a connection, pass it to <a href="https://scala-slick.org/doc/4.0.0-SNAPSHOT/api/slick/jdbc/DatabaseConfig$.html#forConnection[P%3C:slick.jdbc.JdbcProfile](profile:P,conn:java.sql.Connection):slick.jdbc.JdbcDatabaseConfig[P]" title="slick.jdbc.DatabaseConfig"><code>forConnection</code></a>. Slick runs actions on that connection one at a time and never closes it.</p>
+<p>If the connection has auto-commit disabled, its open transaction belongs to the code that handed you the connection. Slick runs everything inside that transaction and never commits it or rolls it back, so your actions succeed or fail together with that code&rsquo;s own work. <code>transactionally</code> scopes nest inside it.</p>
+<pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/slick/slick/tree/main/doc/code/Connection.scala#L57-L61" target="_blank" title="Go to snippet source">source</a><code class="language-scala">// The code calling `migrate` opened `connection` and will close it
+def migrate(connection: java.sql.Connection): Unit =
+  Database.resource(DatabaseConfig.forConnection(H2Profile, connection))
+    .use(_.run(action))
+    .unsafeRunSync()</code></pre>
 <h2><a href="#opening-a-database" name="opening-a-database" class="anchor"><span class="anchor-link"></span></a>Opening a Database</h2>
 <p>Once you have a <code>DatabaseConfig</code>, open a <code>Database</code> using the facade for your effect system. All three facades expose the same operations: <code>run</code> for materialized query execution, <code>stream</code> for streaming, and <code>close</code> for unmanaged lifecycles.</p>
 <h3><a href="#cats-effect-fs2-slick-cats-database-" name="cats-effect-fs2-slick-cats-database-" class="anchor"><span class="anchor-link"></span></a>Cats Effect / FS2 (<code>slick.cats.Database</code>)</h3>
 <p>The Cats facade is part of the core <code>slick</code> module.</p>
 <p>Use <code>Database.resource</code> for managed lifecycle (recommended):</p>
-<pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/slick/slick/tree/main/doc/code/Connection.scala#L61" target="_blank" title="Go to snippet source">source</a><code class="language-scala">val managedDb: Resource[IO, Database] = Database.resource(dc)</code></pre>
+<pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/slick/slick/tree/main/doc/code/Connection.scala#L71" target="_blank" title="Go to snippet source">source</a><code class="language-scala">val managedDb: Resource[IO, Database] = Database.resource(dc)</code></pre>
 <p>If you need manual lifecycle control, use <code>Database.make</code> and call <code>close()</code> yourself:</p>
-<pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/slick/slick/tree/main/doc/code/Connection.scala#L65" target="_blank" title="Go to snippet source">source</a><code class="language-scala">val openedDb: IO[Database] = Database.make(dc)</code></pre>
+<pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/slick/slick/tree/main/doc/code/Connection.scala#L75" target="_blank" title="Go to snippet source">source</a><code class="language-scala">val openedDb: IO[Database] = Database.make(dc)</code></pre>
 <p>Run and stream queries:</p>
-<pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/slick/slick/tree/main/doc/code/Connection.scala#L90-L96" target="_blank" title="Go to snippet source">source</a><code class="language-scala">val q = for (c &lt;- coffees) yield c.name
+<pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/slick/slick/tree/main/doc/code/Connection.scala#L100-L106" target="_blank" title="Go to snippet source">source</a><code class="language-scala">val q = for (c &lt;- coffees) yield c.name
 val a: DBIO[Seq[String]] = q.result
 val f: IO[Seq[String]] = db.run(a)
 
 f.map {
   case s =&gt; println(s&quot;Result: $s&quot;)
 }</code></pre>
-<pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/slick/slick/tree/main/doc/code/Connection.scala#L101-L108" target="_blank" title="Go to snippet source">source</a><code class="language-scala">val q = for (c &lt;- coffees) yield c.name
+<pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/slick/slick/tree/main/doc/code/Connection.scala#L111-L118" target="_blank" title="Go to snippet source">source</a><code class="language-scala">val q = for (c &lt;- coffees) yield c.name
 val a: StreamingDBIO[Seq[String], String] = q.result
 val s: fs2.Stream[IO, String] = db.stream(a)
 
@@ -318,7 +326,7 @@ s.evalMap(name =&gt; IO(println(s&quot;Element: $name&quot;)))
   .drain</code></pre>
 <h3><a href="#future-reactive-streams-slick-future-database-" name="future-reactive-streams-slick-future-database-" class="anchor"><span class="anchor-link"></span></a>Future / Reactive Streams (<code>slick.future.Database</code>)</h3>
 <p>Add the Future facade module:</p>
-<pre class="prettyprint"><code class="language-scala">libraryDependencies += &quot;com.typesafe.slick&quot; %% &quot;slick-future&quot; % &quot;4.0.0-pre.286.5d758eef&quot;
+<pre class="prettyprint"><code class="language-scala">libraryDependencies += &quot;com.typesafe.slick&quot; %% &quot;slick-future&quot; % &quot;4.0.0-pre.291.413a271a&quot;
 </code></pre>
 <p>Use <code>Database.use</code> for managed lifecycle (recommended):</p>
 <pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/slick/slick/tree/main/doc/code/ConnectingFuture.scala#L34-L37" target="_blank" title="Go to snippet source">source</a><code class="language-scala">val managedResult: Future[Seq[String]] =
@@ -338,7 +346,7 @@ s.evalMap(name =&gt; IO(println(s&quot;Element: $name&quot;)))
   }</code></pre>
 <h3><a href="#zio-slick-zio-database-" name="zio-slick-zio-database-" class="anchor"><span class="anchor-link"></span></a>ZIO (<code>slick.zio.Database</code>)</h3>
 <p>Add the ZIO facade module:</p>
-<pre class="prettyprint"><code class="language-scala">libraryDependencies += &quot;com.typesafe.slick&quot; %% &quot;slick-zio&quot; % &quot;4.0.0-pre.286.5d758eef&quot;
+<pre class="prettyprint"><code class="language-scala">libraryDependencies += &quot;com.typesafe.slick&quot; %% &quot;slick-zio&quot; % &quot;4.0.0-pre.291.413a271a&quot;
 </code></pre>
 <p>Use <code>Database.scoped</code> for managed lifecycle (recommended):</p>
 <pre class="prettyprint"><button class="snippet-button copy-snippet" title="Copy snippet to clipboard">copy</button><a class="snippet-button go-to-source" href="https://github.com/slick/slick/tree/main/doc/code/ConnectingZio.scala#L19-L22" target="_blank" title="Go to snippet source">source</a><code class="language-scala">val managedResult: ZIO[Scope, Throwable, Seq[String]] =
@@ -535,7 +543,7 @@ The source code for this page can be found <a href="https://github.com/slick/sli
 <script type="text/javascript" src="lib/prettify/prettify.js"></script>
 <script type="text/javascript" src="lib/prettify/lang-scala.js"></script>
 <script type="text/javascript">jQuery(function(){window.prettyPrint && prettyPrint()});</script>
-<script type="text/javascript">jQuery(function(jq){initOldVersionWarnings(jq, '4.0.0-pre.286.5d758eef', '')});</script>
+<script type="text/javascript">jQuery(function(jq){initOldVersionWarnings(jq, '4.0.0-pre.291.413a271a', '')});</script>
 
 
 </html>
